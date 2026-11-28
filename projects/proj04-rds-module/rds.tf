@@ -11,7 +11,7 @@ module "database" {
   ]
   credentials = {
     username = "dbadmin"
-    password = "abcd_1234"
+    password = var.db_password
   }
 }
 

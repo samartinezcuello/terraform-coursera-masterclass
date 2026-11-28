@@ -1,34 +1,37 @@
-# 🚀 Terraform Masterclass: From Beginner to Advanced
+# Terraform Masterclass: coursework
 
-Este repositorio contiene los laboratorios prácticos y proyectos desarrollados durante mi especialización en **Terraform (Infrastructure as Code)** orientada a **Amazon Web Services (AWS)**. 
+Hands-on exercises and projects from a Terraform course (AWS), kept as a learning log.
+This is **course work, not production code**: some resources are deliberately permissive
+to demonstrate a feature (see the notes under project 3 and project 5).
 
-El repositorio está dividido en dos grandes bloques: **Ejercicios conceptuales** numerados por orden de aprendizaje y **Proyectos prácticos** de arquitectura en la nube.
+For my own, original infrastructure projects see
+[enterprise-cloud-network-automation](https://github.com/samartinezcuello/enterprise-cloud-network-automation)
+and [network-automation-lab](https://github.com/samartinezcuello/network-automation-lab).
 
-## 🛠️ Tecnologías
-* **IaC:** Terraform (HCL)
-* **Cloud Provider:** AWS (EC2, S3, IAM, CloudWatch, RDS, etc.)
-* **Automation:** Terraform Cloud / GitOps
+## Projects (`/projects`)
 
----
+| Project | What it covers |
+|---|---|
+| `proj01-s3-static-website` | Static website hosted on S3. |
+| `proj02-iam-users` | IAM users and roles generated from a YAML file (`user-roles.yaml`): login profiles and role assume-policies built with `for` expressions. |
+| `proj03-import-lambda` | A manually created Lambda function, its IAM role and policy, brought under Terraform with `import` blocks; code packaged with `archive_file`. The function URL is public on purpose, for the exercise. |
+| `proj04-rds-module` | Reusable RDS module with input validation (password format) and networking validation (subnets outside the default VPC and tagged private, security groups without IP-based inbound rules). The password is a sensitive variable (`TF_VAR_db_password`). |
+| `proj05-tf-cloud-oidc` | Trust between Terraform Cloud and AWS through OIDC: identity provider plus an IAM role that only the allowed organization, project and workspaces can assume. The role uses `AdministratorAccess` for the exercise; a real setup should use least privilege. |
 
-## 📂 Estructura del Repositorio
+Import blocks in projects 3 and 5 contain the placeholder account ID `123456789012`; replace it with your own.
 
-### 📝 Exercises (`/exercises`)
-Una bitácora de aprendizaje paso a paso que cubre desde los fundamentos hasta patrones avanzados de automatización:
+## Exercises (`/exercises`)
 
-* **Fundamentos:** `01-benefits-iac`, `02-HCL`, `03-first-tf-project`
-* **Core Mechanics:** `04-backends` (Gestión del State remotos), `05-providers`, `06-resources`, `07-data-sources`
-* **Lógica Dinámica y Datos:** `08-input-vars-locals-outputs`, `09-expressions`, `10-functions`, `11-multiple-resources` (`count` / `for_each`), `15-object-validation`
-* **Modularización:** `12-public-modules` (Uso de módulos del Registry), `13-local-modules`, `14-use-own-module` (Diseño de módulos propios)
-* **Ciclo de Vida y Enterprise:** `16-state-manipulation`, `17-workspaces`, `18-terraform-cloud`
+Numbered in the order of the course:
 
-### 🏗️ Projects (`/projects`)
-Casos de uso reales e infraestructuras integradas:
-* `proj01-s3-static-website`: Despliegue automatizado y seguro de un sitio web estático utilizando Amazon S3, configurando políticas de acceso y manejo de entornos.
+- **Basics:** `01-benefits-iac`, `02-HCL`, `03-first-tf-proyect`
+- **Core mechanics:** `04-backends`, `05-providers`, `06-resources`, `07-data-sources`
+- **Dynamic logic and data:** `08-input-vars-locals-outputs`, `09-expressions`, `10-functions`, `11-multiple-resources`, `15-object-validation`
+- **Modules:** `12-public-modules`, `13-local-modules`
+- **State and lifecycle:** `16-state-manipulation`, `17-workspaces`, `18-terraform-cloud`
 
----
+## Practices
 
-## 🔒 Buenas Prácticas Aplicadas
-* **Seguridad:** Uso estricto de `.gitignore` para evitar la filtración de credenciales de AWS o archivos de estado local (`.tfstate`).
-* **Código DRY (Don't Repeat Yourself):** Uso intensivo de variables y módulos para garantizar la reusabilidad del código.
-
+- `.gitignore` excludes local state, `.terraform/` and variable files.
+- Provider lock files are committed.
+- Secrets are passed through variables, not written in the code.

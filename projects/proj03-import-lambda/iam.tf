@@ -5,7 +5,7 @@ import {
 
 import {
   to = aws_iam_policy.lambda_execution
-  id = "arn:aws:iam::272775097675:policy/service-role/AWSLambdaBasicExecutionRole-8fb9e46e-c51e-4a4c-abb9-387e092a367b"
+  id = "arn:aws:iam::123456789012:policy/service-role/AWSLambdaBasicExecutionRole-8fb9e46e-c51e-4a4c-abb9-387e092a367b"
 }
 
 data "aws_caller_identity" "current" {}

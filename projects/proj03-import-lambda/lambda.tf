@@ -16,7 +16,6 @@ resource "aws_lambda_function" "this" {
   filename      = data.archive_file.lambda_code.output_path
   function_name = "manually-created-lambda"
   handler       = "index.handler"
-  #   role          = "arn:aws:iam::272775097675:role/service-role/manually-created-lambda-role-2tgnd9mn"
   role             = aws_iam_role.lambda_execution_role.arn
   runtime          = "nodejs22.x"
   source_code_hash = data.archive_file.lambda_code.output_base64sha256

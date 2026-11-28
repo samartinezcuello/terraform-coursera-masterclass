@@ -1,6 +1,6 @@
 import {
   to = aws_iam_openid_connect_provider.terraform_cloud
-  id = "arn:aws:iam::272775097675:oidc-provider/app.terraform.io"
+  id = "arn:aws:iam::123456789012:oidc-provider/app.terraform.io"
 }
 
 import {
